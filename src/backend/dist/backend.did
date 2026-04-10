@@ -1,0 +1,130 @@
+type ZoneView = 
+ record {
+   capacityLimit: nat;
+   description: text;
+   id: text;
+   name: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type Timestamp = int;
+type ReceiptView = 
+ record {
+   date: Timestamp;
+   id: text;
+   lineItems: vec ReceiptLineItemView;
+   poNumber: text;
+   status: ReceiptStatus;
+ };
+type ReceiptStatus = 
+ variant {
+   completed;
+   inProgress;
+   pending;
+ };
+type ReceiptLineItemView = 
+ record {
+   condition: text;
+   description: text;
+   id: text;
+   qtyExpected: nat;
+   qtyReceived: nat;
+   sku: text;
+   targetBinId: text;
+ };
+type MovementType = 
+ variant {
+   adjustment;
+   damage;
+   pick;
+   receiving;
+   transfer;
+ };
+type Movement = 
+ record {
+   fromLocation: text;
+   id: text;
+   materialSku: text;
+   movementType: MovementType;
+   qty: nat;
+   reasonCode: text;
+   timestamp: Timestamp;
+   toLocation: text;
+   user: text;
+ };
+type MaterialView = 
+ record {
+   description: text;
+   name: text;
+   quantity: nat;
+   sku: text;
+   status: MaterialStatus;
+   unitOfMeasure: text;
+ };
+type MaterialStatus = 
+ variant {
+   available;
+   damaged;
+   "reserved";
+ };
+type DashboardStats = 
+ record {
+   binsCount: nat;
+   recentActivity: vec Movement;
+   totalMaterials: nat;
+   totalQuantity: nat;
+   zonesCount: nat;
+ };
+type BinView = 
+ record {
+   capacity: nat;
+   code: text;
+   currentItems: nat;
+   id: text;
+   zoneId: text;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addReceiptLineItem: (receiptId: text, lineItemId: text, sku: text,
+   description: text, qtyExpected: nat, condition: text, targetBinId:
+   text) -> (bool);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  completeReceipt: (id: text) -> (bool);
+  createBin: (id: text, code: text, zoneId: text, capacity: nat) -> (bool);
+  createMaterial: (sku: text, name: text, description: text, quantity: 
+   nat, unitOfMeasure: text, status: MaterialStatus) -> (bool);
+  createReceipt: (id: text, poNumber: text) -> (bool);
+  createZone: (id: text, name: text, description: text, capacityLimit:
+   nat) -> (bool);
+  getBins: () -> (vec BinView) query;
+  getBinsByZone: (zoneId: text) -> (vec BinView) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getDashboardStats: () -> (DashboardStats) query;
+  getMaterialBySku: (sku: text) -> (opt MaterialView) query;
+  getMaterials: () -> (vec MaterialView) query;
+  getMovements: () -> (vec Movement) query;
+  getMovementsByMaterial: (sku: text) -> (vec Movement) query;
+  getMovementsByZone: (zoneId: text) -> (vec Movement) query;
+  getReceiptById: (id: text) -> (opt ReceiptView) query;
+  getReceipts: () -> (vec ReceiptView) query;
+  getSampleData: () -> ();
+  getZones: () -> (vec ZoneView) query;
+  isCallerAdmin: () -> (bool) query;
+  recordMovement: (id: text, materialSku: text, fromLocation: text,
+   toLocation: text, qty: nat, movementType: MovementType, reasonCode: 
+   text, user: text) -> ();
+  updateBin: (id: text, code: opt text, capacity: opt nat) -> (bool);
+  updateMaterial: (sku: text, name: opt text, description: opt text,
+   quantity: opt nat, unitOfMeasure: opt text, status: opt MaterialStatus) ->
+   (bool);
+  updateReceipt: (id: text, poNumber: opt text, status: opt ReceiptStatus) ->
+   (bool);
+  updateReceiptLineItem: (receiptId: text, lineItemId: text, qtyReceived:
+   opt nat, condition: opt text, targetBinId: opt text) -> (bool);
+  updateZone: (id: text, name: opt text, description: opt text,
+   capacityLimit: opt nat) -> (bool);
+}

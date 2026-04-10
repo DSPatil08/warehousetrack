@@ -1,0 +1,23 @@
+{
+  "overview": "A full-stack warehouse material tracking system with real-time inventory dashboard, inbound receiving workflow, zone and bin location management, stock movement audit trail, and a mobile-friendly interface for floor staff.",
+  "features": [
+    "Real-time inventory dashboard with stock levels and metrics",
+    "Inbound receiving workflow with line-item entry",
+    "Zone and bin location management with occupancy tracking",
+    "Full stock movement audit log with CSV export",
+    "Mobile-friendly responsive interface for floor operations",
+    "Inventory search and filter with URL state persistence",
+    "QR/barcode scan support for receiving",
+    "Sample data for warehouse materials pre-loaded"
+  ],
+  "category": "productivity",
+  "tags": [
+    "warehouse",
+    "inventory",
+    "material-tracking",
+    "logistics",
+    "supply-chain",
+    "floor-operations"
+  ],
+  "last_updated": "2026-04-10T11:32:30.117Z"
+}

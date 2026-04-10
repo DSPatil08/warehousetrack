@@ -1,0 +1,115 @@
+// Version: 1.0.0
+type Bin__763354911 =
+  {
+    var capacity : Nat;
+    code : Text;
+    var currentItems : Nat;
+    id : Text;
+    zoneId : Text
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MaterialStatus__1002874662 = {#available; #damaged; #reserved};
+type Material__825173041 =
+  {
+    var description : Text;
+    var name : Text;
+    var quantity : Nat;
+    sku : Text;
+    var status : MaterialStatus__1002874662;
+    var unitOfMeasure : Text
+  };
+type MovementType__58840426 =
+  {#adjustment; #damage; #pick; #receiving; #transfer};
+type Movement__924796070 =
+  {
+    fromLocation : Text;
+    id : Text;
+    materialSku : Text;
+    movementType : MovementType__58840426;
+    qty : Nat;
+    reasonCode : Text;
+    timestamp : Timestamp__288252184;
+    toLocation : Text;
+    user : Text
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type ReceiptInternal__521408867 =
+  {
+    var date : Timestamp__288252184;
+    id : Text;
+    lineItems : List__415060402<ReceiptLineItem__357840357>;
+    poNumber : Text;
+    var status : ReceiptStatus__1033648405
+  };
+type ReceiptLineItem__357840357 =
+  {
+    var condition : Text;
+    var description : Text;
+    id : Text;
+    qtyExpected : Nat;
+    var qtyReceived : Nat;
+    sku : Text;
+    var targetBinId : Text
+  };
+type ReceiptStatus__1033648405 = {#completed; #inProgress; #pending};
+type Timestamp__288252184 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type UserRole__1054455867 = {#admin; #guest; #user};
+type Zone__607707456 =
+  {
+    var capacityLimit : Nat;
+    var description : Text;
+    id : Text;
+    var name : Text
+  };
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable bins :
+    {
+      var root : Node__46230540<Text, Bin__763354911>;
+      var size : Nat__490723111
+    };
+  stable materials :
+    {
+      var root : Node__46230540<Text, Material__825173041>;
+      var size : Nat__490723111
+    };
+  stable movements :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Movement__924796070]];
+      var elementIndex : Nat__490723111
+    };
+  stable receipts :
+    {
+      var root : Node__46230540<Text, ReceiptInternal__521408867>;
+      var size : Nat__490723111
+    };
+  stable zones :
+    {
+      var root : Node__46230540<Text, Zone__607707456>;
+      var size : Nat__490723111
+    }
+};
